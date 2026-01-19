@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>   
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+{% block header %}
+<nav class="navbar">
+    <div class="logo">
+<img class="logo" src="{{ url_for('static', filename='img/logo.png') }}">
+        </div>  
+
+    <div class="nav-links" id="nav-links">
+    <a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+    <a href="/gallery" class="{% if request.path == '/gallery' %}active{% endif %}">Gallery</a>
+    <a href="/news" class="{% if request.path == '/news' %}active{% endif %}">News</a>
+    <a href="/blog" class="{% if request.path == '/blog' %}active{% endif %}">Blog</a>
+    <a href="/contact" class="{% if request.path == '/contact' %}active{% endif %}">Contact</a>
+</div>
+
+
+    <!-- Hamburger Icon -->
+    <i class="fa-solid fa-bars humbugger" id="humbugger"></i>
+</nav>
+{% endblock %}
+
+
+{%block social%}
+
+<!-- Sticky Social Media Icons -->
+<div class="social-icons">
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://linkedin.com" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+</div>
+
+{%endblock%}
+{% block content %}{% endblock %}
+
+{% block footer %}
+<footer class="footer">
+    <p>&copy; 2026 @DML By ASstride Software Solution Technologies LLP</p>
+</footer>
+{% endblock %}
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

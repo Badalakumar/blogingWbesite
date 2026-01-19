@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celebrity Blog</title>
+
+<style>
+
+/* HERO */
+.hero{
+  height:60vh;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:flex-end;
+}
+.hero-content{
+  width:100%;
+  padding:40px;
+  background:linear-gradient(transparent,rgba(0,0,0,.85));
+  color:#fff;
+}
+
+/* SECTION */
+section{
+  max-width:1200px;
+  margin:auto;
+  padding:60px 20px;
+}
+section h2{
+  border-left:6px solid var(--primary);
+  padding-left:14px;
+  margin-bottom:30px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:30px;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 18px 35px rgba(0,0,0,.12);
+  transition:.4s;
+}
+.card:hover{transform:translateY(-8px)}
+.card img{
+  width:100%;
+  height:230px;
+  object-fit:cover;
+}
+.card .content{
+  padding:22px;
+}
+.card span{
+  font-size:13px;
+  color:#777;
+}
+.card h3{
+  margin:10px 0;
+}
+.card p{
+  color:#555;
+  font-size:15px;
+}
+.read{
+  display:inline-block;
+  margin-top:12px;
+  color:var(--primary);
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* BLOG DETAILS */
+#postView{
+  display:none;
+  max-width:1000px;
+  margin:auto;
+  padding:60px 20px;
+  animation:fade .5s ease;
+}
+#postView img{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:24px;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+#postView h1{
+  margin:25px 0;
+}
+#postView p{
+  font-size:18px;
+}
+
+/* ANIMATION */
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .grid{
+    grid-template-columns:repeat(2, 1fr);
+  }
+}
+
+@media(max-width:600px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+  .hero{height:45vh}
+  .hero-content{padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-content">
+    <h2 id="heroTitle"></h2>
+    <p id="heroDesc"></p>
+  </div>
+</div>
+
+<!-- BLOG LIST -->
+<section id="blogList">
+  <h2>Latest Blog Posts</h2>
+  <div class="grid" id="blogGrid"></div>
+</section>
+
+<!-- BLOG DETAILS -->
+<div id="postView">
+  <img id="postImg">
+  <h1 id="postTitle"></h1>
+  <p id="postText"></p>
+
+  <h2 style="margin-top:60px;">Suggested Posts</h2>
+  <div class="grid" id="suggestedPosts"></div>
+</div>
+
+<script>
+// BLOG DATA FROM DATABASE
+const posts = [
+  {% for post in posts %}
+  {
+    id: {{ post.id }},
+    date: "{{ post.created_at.strftime('%b %d, %Y') if post.created_at else 'Jan 01, 2026' }}",
+    title: "{{ post.title | escape }}",
+    img: "{{ post.media_url | escape }}",
+    text: "{{ post.description | escape }}"
+  }{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+
+// HERO IMAGE, TITLE, DESCRIPTION FROM FIRST POST
+if (posts.length > 0) {
+    hero.style.backgroundImage = `url('${posts[0].img}')`;
+    document.getElementById('heroTitle').innerText = posts[0].title;
+    document.getElementById('heroDesc').innerText = posts[0].text;
+} else {
+    hero.style.backgroundImage = "url('https://source.unsplash.com/1600x900/?celebrity,spotlight')";
+    document.getElementById('heroTitle').innerText = "Inside Celebrity Lives";
+    document.getElementById('heroDesc').innerText = "Stories, fashion, success & behind-the-scenes moments.";
+}
+
+// LOAD BLOG LIST
+posts.forEach(post=>{
+  blogGrid.innerHTML += `
+    <div class="card">
+      <img src="${post.img}">
+      <div class="content">
+        <span>${post.date}</span>
+        <h3>${post.title}</h3>
+        <p>${post.text.substring(0,90)}...</p>
+        <div class="read" onclick="openPost(${post.id})">Read More →</div>
+      </div>
+    </div>
+  `;
+});
+
+// OPEN POST
+function openPost(id){
+  const post = posts.find(p => p.id === id);
+
+  blogList.style.display = "none";
+  hero.style.display = "none";
+  postView.style.display = "block";
+
+  postTitle.innerText = post.title;
+  postImg.src = post.img;
+  postText.innerText = post.text;
+
+  loadSuggested(id);
+  window.scrollTo(0,0);
+}
+
+// SUGGESTED POSTS
+function loadSuggested(currentId){
+  suggestedPosts.innerHTML = "";
+  posts.forEach(post=>{
+    if(post.id !== currentId){
+      suggestedPosts.innerHTML += `
+        <div class="card">
+          <img src="${post.img}">
+          <div class="content">
+            <h3>${post.title}</h3>
+            <p>${post.text.substring(0,80)}...</p>
+            <div class="read" onclick="openPost(${post.id})">Read More →</div>
+          </div>
+        </div>
+      `;
+    }
+  });
+}
+</script>
+
+</body>
+</html>
+
+{% endblock %}

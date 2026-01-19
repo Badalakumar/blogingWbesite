@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="home-intro">
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <!-- LEFT IMAGE SLIDER -->
+        <div class="left-image-section">
+            <h3 class="section-heading"> Main Stories</h3>
+            <div class="left-image slider">
+                {% for img in imgs %}
+                <img class="slide {% if loop.first %}active{% endif %}" src="{{ img.media_url }}" alt="Main Image {{ loop.index }}">
+                {% endfor %}
+
+                <div class="image-text">Main Image</div>
+                <span class="prev">&#10094;</span>
+                <span class="next">&#10095;</span>
+            </div>
+        </div>
+
+        <!-- RIGHT IMAGE GRID -->
+        <div class="right-image-section">
+            <h3 class="section-heading">Popular</h3>
+            <div class="right-image">
+                {% for img in imgs[:4] %}  <!-- show first 4 images -->
+                <div class="rit-img">
+                    <img src="{{ img.media_url }}" alt="Hero Image {{ loop.index }}">
+                    <div class="image-text">Image {{ loop.index }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- LATEST IMAGE GRID -->
+    <h3 class="section-heading" id="latest">Latest</h3>
+    <div class="parent">
+        {% for img in imgs[:4] %}  <!-- reuse first 4 images or adjust as needed -->
+        <div class="image-container">
+            <img src="{{ img.media_url }}" alt="Latest Image {{ loop.index }}">
+            <div class="image-text">{{ img.title if img.title else 'Image ' ~ loop.index }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+</section>
+
+<section>
+    <div class="about">
+        <h2>About</h2>
+        <p>
+            We are dedicated to delivering high-quality services and innovative solutions 
+            that help our clients grow and succeed. Our team focuses on creativity, reliability,
+            and customer satisfaction. We believe in building long-term relationships through trust, 
+            transparency, and continuous improvement in everything we do.
+        </p>
+    </div>
+</section>
+
+
+
+<section>
+<div class="work">
+
+    <div class="works">
+        <i class="fa-solid fa-film"></i>
+        <h2>
+            Coming soon: Kemiti Prema
+        </h2>
+        <p>
+            Dhiren's upcoming romantic drama, *Kemiti Prema*, 
+            is all set to captivate audiences with its heartwarming storyline and stellar performances.
+        </p>
+
+    </div>
+    <div class="works">
+        <i class="fa-solid fa-building"></i>
+        <h2>Real Estate</h2>
+        <p>
+            Explore luxurious properties and prime real estate ventures in stunning locations. 
+            Dhiren is known for his investment in the most exclusive estates.
+        </p>
+    </div>
+    <div class="works">
+        <i class="fa-solid fa-hand-holding-heart"></i>
+        <h2>Charitable Trust</h2>
+        <p>
+            Through his charitable foundation, Dhiren is committed to making a positive impact
+             on the community by supporting various causes and initiatives.
+        </p>
+    </div>
+    <div class="works">
+        <i class="fa-solid fa-dumbbell"></i>
+        <h2>Healthcare & Fitness</h2>
+        <p>
+            Dhiren emphasizes the importance of a healthy lifestyle through regular fitness routines 
+            and healthcare practices.His dedication to well-being inspires many to maintain a balanced life.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<section>
+    <div class="aim">
+        <div class="aims">
+            <h2>MISSION</h2>
+            <p>
+                our mission is to create value and make a positive impact across diverse industries through innovation, creativity, 
+                and social responsibility. We are committed to producing high-quality films that entertain and inspire, 
+                developing real estate that enhances communities, and driving meaningful charitable initiatives that improve lives.
+            </p>
+        </div>
+            
+        <div class="aims">
+            <h2>VISION</h2>
+            <p>
+                our mission is to create value and make a positive impact across diverse industries through innovation, creativity, 
+                and social responsibility. We are committed to producing high-quality films that entertain and inspire, 
+                developing real estate that enhances communities,and driving meaningful charitable initiatives that improve lives.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

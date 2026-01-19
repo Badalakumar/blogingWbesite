@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <h2 id="heroTitle"></h2>
+    <p id="heroDesc"></p>
+  </div>
+</section>
+
+<section id="blogList" class="container">
+  <h2 class="blogText">Latest Blog Posts</h2>
+  <div class="grid" id="blogGrid"></div>
+</section>
+
+<section id="postView" class="container">
+  <div class="post-img-div" id="postImgDiv"></div>
+  <h1 id="postTitle"></h1>
+  <p id="postText"></p>
+
+  <h2>Suggested Posts</h2>
+  <div class="grid" id="suggestedPosts"></div>
+</section>
+
+<style>
+/* -------------------- FONTS -------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;500;700&display=swap');
+
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fefefe;
+  color: #222;
+}
+
+/* -------------------- HERO -------------------- */
+.hero {
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+#suggestedPosts{
+  padding-top:10px;
+}
+
+#heroTitle{
+  color:white;
+  font-size:2rem;
+}
+.blogText{
+  padding:15px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.hero-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  animation: fadeInDown 1s ease forwards;
+  opacity: 0;
+}
+
+
+h2{
+color:#e91e63;
+margin-buttom:20px;
+}
+
+
+.hero-content p {
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: fadeInUp 1s 0.5s ease forwards;
+}
+
+@keyframes fadeInDown {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+/* -------------------- CONTAINER -------------------- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+/* -------------------- GRID -------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* -------------------- CARD -------------------- */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.15);
+}
+
+.img-div {
+  width: 100%;
+  padding-top: 60%;
+  background-size: cover;
+  background-position: center;
+}
+
+.card .content {
+  padding: 18px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card .content span {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.card .content h3 {
+  margin: 10px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.card .content p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: auto;
+}
+
+.read {
+  margin-top: 12px;
+  color: #ff4081;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+.read:hover {
+  color: #e91e63;
+}
+
+/* -------------------- POST VIEW -------------------- */
+#postView {
+  display: none;
+}
+
+
+
+.post-img-div {
+  width: 100%;
+  padding-top: 50%;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+#postTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin: 20px 0;
+  color:black;
+}
+
+#postText {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #151212;
+}
+
+/* -------------------- RESPONSIVE -------------------- */
+@media (max-width: 768px) {
+  .hero-content h2 { font-size: 2rem; }
+  .hero-content p { font-size: 1rem; }
+}
+</style>
+
+<script>
+// -------------------- POSTS DATA --------------------
+const posts = [
+  {% for post in posts %}
+  {
+    id: {{ post.id }},
+    date: "{{ post.created_at.strftime('%b %d, %Y') if post.created_at else 'Jan 01, 2026' }}",
+    title: "{{ post.title | escape }}",
+    img: "{{ post.media_url | escape }}",
+    text: "{{ post.description | escape }}"
+  }{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+
+// -------------------- HERO IMAGE --------------------
+const hero = document.getElementById('hero');
+const heroTitle = document.getElementById('heroTitle');
+const heroDesc = document.getElementById('heroDesc');
+
+if(posts.length > 0){
+  hero.style.backgroundImage = `url('${posts[0].img}')`;
+  heroTitle.textContent = posts[0].title;
+  heroDesc.textContent = posts[0].text;
+}else{
+  hero.style.backgroundImage = "url('https://source.unsplash.com/1600x900/?celebrity,spotlight')";
+  heroTitle.textContent = "Inside Celebrity Lives";
+  heroDesc.textContent = "Stories, fashion, success & behind-the-scenes moments.";
+}
+
+// -------------------- LOAD BLOG LIST --------------------
+const blogGrid = document.getElementById('blogGrid');
+const blogList = document.getElementById('blogList');
+const postView = document.getElementById('postView');
+const postTitle = document.getElementById('postTitle');
+const postText = document.getElementById('postText');
+const postImgDiv = document.getElementById('postImgDiv');
+const suggestedPosts = document.getElementById('suggestedPosts');
+
+function createCardHTML(post, showRead = true){
+  return `
+    <div class="card" ${showRead ? `onclick="openPost(${post.id})"` : ''}>
+      <div class="img-div" style="background-image:url('${post.img}')"></div>
+      <div class="content">
+        ${showRead ? `<span>${post.date}</span>` : ''}
+        <h3>${post.title}</h3>
+        <p>${post.text.substring(0, showRead ? 90 : 80)}...</p>
+        ${showRead ? `<div class="read">Read More →</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+posts.forEach(post => {
+  blogGrid.innerHTML += createCardHTML(post);
+});
+
+// -------------------- OPEN POST --------------------
+function openPost(id){
+  const post = posts.find(p => p.id === id);
+  blogList.style.display = "none";
+  hero.style.display = "none";
+  postView.style.display = "block";
+
+  postTitle.textContent = post.title;
+  postImgDiv.style.backgroundImage = `url('${post.img}')`;
+  postText.textContent = post.text;
+
+  loadSuggested(id);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// -------------------- SUGGESTED POSTS --------------------
+function loadSuggested(currentId){
+  suggestedPosts.innerHTML = "";
+  posts.filter(p => p.id !== currentId).forEach(post => {
+    suggestedPosts.innerHTML += createCardHTML(post, false);
+  });
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="contact-box">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Contact Us</h1>
+    <p>MAA DHANALAXMI REAL ESTATE | TRISHIKA MDL [OPC] PVT. LTD.</p>
+  </div>
+
+  <!-- FLASH MESSAGE -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+    
+  <!-- CONTACT INFO -->
+  <div class="contact-info">
+
+    <div class="info-card">
+      <i class="fa-solid fa-user"></i>
+      <div>
+        <p>Dhiren Tripathy</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <i class="fa-solid fa-phone"></i>
+      <div>
+        <p>+91 7894132085</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <i class="fa-solid fa-envelope"></i>
+      <div>
+        <p>mdl@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <i class="fa-solid fa-location-dot"></i>
+      <div>
+        <p>Aurobinda Nagar 1st Line, Berhampur</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONTACT FORM -->
+  <form action="/contact" method="POST" class="contact-form">
+
+    <input
+      type="text"
+      name="name"
+      placeholder="Your Name"
+      required
+    >
+
+    <input
+      type="email"
+      name="email"
+      placeholder="Enter your Email"
+      required
+    >
+
+    <textarea
+      name="message"
+      placeholder="Your Message"
+      rows="5"
+      required
+    ></textarea>
+
+    <button type="submit">
+      Send Message
+    </button>
+
+  </form>
+
+</div>
+
+{% endblock %}

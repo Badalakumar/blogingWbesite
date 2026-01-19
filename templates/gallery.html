@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<html>
+<head>
+    <title>gallery Page</title>   
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    
+    <main>
+        <section>
+            <div class="parent">
+                {% for imgs in photo %}
+                 <div class="image-container">
+                    <img src="{{ imgs.media_url }}">
+                </div>
+                {% endfor %}
+            </div>
+        </section>  
+    </main>
+
+</body>
+</html>
+
+{% endblock %}
